@@ -1,5 +1,6 @@
 package LucasABelCorrea.com.github.navigationbetweenscreens
 
+import LucasABelCorrea.com.github.navigationbetweenscreens.screens.LoginScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,7 +21,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             NavigationbetweenscreensTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
+                    LoginScreen(modifier = Modifier.padding(innerPadding)) // Aqui chamamos a tela de Login
                 }
             }
         }

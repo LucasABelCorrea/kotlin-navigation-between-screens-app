@@ -15,11 +15,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 
 // O Composable é um "pacote" de componentes, portanto, ao anotar a classe com ele,
 //eu tenho acesso a todos os componentes que ele possui, como botões e labels
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier) { //Estou explicando que terá um parâmetro modifier, que herda da classe Modifier.
+fun LoginScreen(modifier: Modifier = Modifier, navController: NavController) { //Estou explicando que terá um parâmetro modifier, que herda da classe Modifier.
     // O "= Modifier" indica que caso eu não passe um parâmetro na função, ele assumirá o padrão Modifier
     Box( //O que está dentro dos parênteses são os parâmetros e o que está dentro das chaves são o escopo
         modifier = modifier
@@ -34,7 +35,7 @@ fun LoginScreen(modifier: Modifier = Modifier) { //Estou explicando que terá um
             color = Color.White
         )
         Button(
-            onClick = {/*To do*/},
+            onClick = {navController.navigate("menu")},
             colors = ButtonDefaults.buttonColors(Color.White), // Eu crio o parâmetro colors que recebe o objeto ButtonDefaults e chama o método buttonColors
             modifier = Modifier.align(Alignment.Center)
         ) {
